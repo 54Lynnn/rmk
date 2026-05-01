@@ -1,0 +1,197 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5y03fjajswah"]
+
+[ext_resource type="Script" path="res://scripts/ui/LevelSelect.gd" id="1_esj70"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_bg"]
+bg_color = Color(0.1, 0.12, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_intel_panel"]
+bg_color = Color(0.15, 0.18, 0.12, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.5, 0.2, 1)
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_esj70")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_bg")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 30.0
+offset_right = 1260.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.5, 0.2, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "MISSION 9"
+horizontal_alignment = 1
+
+[node name="MapContainer" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 120.0
+offset_right = 900.0
+offset_bottom = 700.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_intel_panel")
+
+[node name="MapLabel" type="Label" parent="MapContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "KILLINGRAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntelPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 120.0
+offset_right = 1820.0
+offset_bottom = 700.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_intel_panel")
+
+[node name="PopulationLabel" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 800.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Population: 45,203,201"
+
+[node name="ExportLabel" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 800.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Primary Export: High-tech equipment"
+
+[node name="DescriptionLabel" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 150.0
+offset_right = 800.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "This vast metropolis is the heart of the enemy empire. Don't fail us now, Atomic Tank!"
+autowrap_mode = 3
+
+[node name="EnemyIntelTitle" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 280.0
+offset_right = 800.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "ENEMY INTEL"
+
+[node name="EnemyIcon" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 350.0
+offset_right = 130.0
+offset_bottom = 450.0
+theme_override_font_sizes/font_size = 48
+text = "🚁"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyName" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 350.0
+offset_right = 800.0
+offset_bottom = 390.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "KB-72 Mokum assault helicopter"
+
+[node name="EnemyWeapon" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 400.0
+offset_right = 800.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Weapon: Air-to-surface missiles"
+
+[node name="EnemyArmor" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 450.0
+offset_right = 800.0
+offset_bottom = 490.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Armor: 180"
+
+[node name="EnemyScore" type="Label" parent="IntelPanel"]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 500.0
+offset_right = 800.0
+offset_bottom = 540.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Score: 2000"
+
+[node name="InvadeButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 750.0
+offset_right = 500.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_intel_panel")
+text = "Click here to invade!"
+
+[node name="BackButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1570.0
+offset_top = 750.0
+offset_right = 1820.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_intel_panel")
+text = "BACK"
+
+[node name="LevelList" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 660.0
+offset_top = 150.0
+offset_right = 1260.0
+offset_bottom = 700.0

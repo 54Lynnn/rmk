@@ -1,0 +1,10 @@
+res://scenes/MainMenu.tscn
+res://scripts/ui/HUD.gd
+res://scripts/enemies/Enemy.gd
+res://scripts/ui/MainMenu.gd
+res://scripts/managers/GameManager.gd
+res://scripts/Game.gd
+res://scripts/enemies/MissileSilo.gd
+res://scripts/ui/ScorePopup.gd
+res://scripts/managers/ParticleManager.gd
+res://scripts/items/PowerUp.gd

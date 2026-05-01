@@ -1,0 +1,218 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxm4uo0yckeqf"]
+
+[ext_resource type="Script" uid="uid://du0w1oed6t8i2" path="res://scripts/ui/MainMenu.gd" id="1_fds3d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metal"]
+bg_color = Color(0.2, 0.25, 0.3, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.6, 0.7, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metal_hover"]
+bg_color = Color(0.3, 0.4, 0.5, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7, 0.8, 0.9, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metal_pressed"]
+bg_color = Color(0.15, 0.2, 0.25, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.4, 0.5, 0.6, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fds3d")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.18, 0.12, 1)
+
+[node name="MetalFrame" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = 30.0
+offset_right = -50.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 180.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TitleContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.5, 0.2, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 72
+text = "HEAVY WEAPON"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="TitleContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.3, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "DELUXE"
+horizontal_alignment = 1
+
+[node name="WelcomePanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1200.0
+offset_top = 80.0
+offset_right = 1700.0
+offset_bottom = 200.0
+
+[node name="WelcomeLabel" type="Label" parent="WelcomePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "Welcome Back, player
+If this isn't you, click here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AtomicTankLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 200.0
+offset_right = 1200.0
+offset_bottom = 280.0
+theme_override_colors/font_color = Color(1, 0.5, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "ATOMIC TANK!"
+horizontal_alignment = 1
+
+[node name="LeftButtonsContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 350.0
+offset_right = 550.0
+offset_bottom = 750.0
+alignment = 1
+
+[node name="MissionButton" type="Button" parent="LeftButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 100)
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "MISSION"
+
+[node name="SurvivalButton" type="Button" parent="LeftButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 100)
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "SURVIVAL"
+
+[node name="RightButtonsContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1300.0
+offset_top = 350.0
+offset_right = 1700.0
+offset_bottom = 750.0
+alignment = 1
+
+[node name="HeroesButton" type="Button" parent="RightButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 70)
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "HEROES"
+
+[node name="OptionsButton" type="Button" parent="RightButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 70)
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "OPTIONS"
+
+[node name="HelpButton" type="Button" parent="RightButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 70)
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "HELP"
+
+[node name="QuitButton" type="Button" parent="RightButtonsContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(250, 70)
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_metal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_metal_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_metal_pressed")
+text = "QUIT"
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 710.0
+offset_top = 950.0
+offset_right = 1210.0
+offset_bottom = 990.0
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "Heavy Weapon Deluxe - Godot Remake v0.1"
+horizontal_alignment = 1

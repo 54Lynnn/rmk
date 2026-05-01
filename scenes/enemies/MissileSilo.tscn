@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c85ehdgj52e0a"]
+
+[ext_resource type="Script" path="res://scripts/enemies/MissileSilo.gd" id="1_silo"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(60, 80)
+
+[node name="MissileSilo" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_silo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("1")

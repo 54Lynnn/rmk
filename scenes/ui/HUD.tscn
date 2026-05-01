@@ -1,0 +1,146 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxp3xko253p3v"]
+
+[ext_resource type="Script" path="res://scripts/ui/HUD.gd" id="1_pcu3c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
+bg_color = Color(0.1, 0.12, 0.08, 0.9)
+border_width_bottom = 3
+border_color = Color(0.3, 0.5, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+bg_color = Color(0, 0.8, 0, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_pcu3c")
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_topbar")
+
+[node name="ScoreLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "2934550"
+
+[node name="HealthContainer" type="HBoxContainer" parent="TopBar"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 10.0
+offset_right = 650.0
+offset_bottom = 50.0
+
+[node name="HealthIcon" type="Label" parent="TopBar/HealthContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "❤"
+
+[node name="HealthBar" type="ProgressBar" parent="TopBar/HealthContainer"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+
+[node name="WeaponLabel" type="Label" parent="TopBar"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 10.0
+offset_right = 900.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "M9"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="TopBar"]
+layout_mode = 0
+offset_left = 950.0
+offset_top = 15.0
+offset_right = 1250.0
+offset_bottom = 45.0
+value = 50.0
+
+[node name="MenuButton" type="Button" parent="TopBar"]
+layout_mode = 0
+offset_left = 1700.0
+offset_top = 5.0
+offset_right = 1900.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "MENU"
+
+[node name="LivesContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 200.0
+offset_bottom = 110.0
+
+[node name="LifeIcon1" type="Label" parent="LivesContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "◉"
+
+[node name="LifeIcon2" type="Label" parent="LivesContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "◉"
+
+[node name="LifeIcon3" type="Label" parent="LivesContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "◉"
+
+[node name="WaveLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 70.0
+offset_right = 400.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "WAVE 0/0"
+
+[node name="ComboLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 500.0
+offset_right = 1060.0
+offset_bottom = 560.0
+theme_override_colors/font_color = Color(1, 0.5, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "COMBO x0"
+horizontal_alignment = 1
+visible = false
+
+[node name="BossHealthBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 80.0
+offset_right = 1510.0
+offset_bottom = 110.0
+value = 100.0
+visible = false
+
+[node name="BossName" type="Label" parent="BossHealthBar"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = -30.0
+offset_right = 1100.0
+offset_bottom = 10.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "BOSS NAME"
+horizontal_alignment = 1

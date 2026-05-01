@@ -1,0 +1,434 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0cdjwtx6clgo"]
+
+[ext_resource type="Script" path="res://scripts/ui/Shop.gd" id="1_5cop2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_armory_bg"]
+bg_color = Color(0.15, 0.18, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_weapon_slot"]
+bg_color = Color(0.2, 0.25, 0.3, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.6, 0.7, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.3, 0.5, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.8, 0.3, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Shop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5cop2")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_armory_bg")
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 30.0
+offset_right = 1260.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.5, 0.2, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 48
+text = "ARMORY"
+horizontal_alignment = 1
+
+[node name="LeftWeapons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 120.0
+offset_right = 500.0
+offset_bottom = 600.0
+alignment = 1
+
+[node name="WeaponSlot1" type="Panel" parent="LeftWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="LeftWeapons/WeaponSlot1"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "🛡️"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="LeftWeapons/WeaponSlot1"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PlusButton" type="Button" parent="LeftWeapons/WeaponSlot1"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="LeftWeapons/WeaponSlot1"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="WeaponSlot2" type="Panel" parent="LeftWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="LeftWeapons/WeaponSlot2"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "⚡"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="LeftWeapons/WeaponSlot2"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "3"
+
+[node name="PlusButton" type="Button" parent="LeftWeapons/WeaponSlot2"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="LeftWeapons/WeaponSlot2"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="WeaponSlot3" type="Panel" parent="LeftWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="LeftWeapons/WeaponSlot3"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "💥"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="LeftWeapons/WeaponSlot3"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "2"
+
+[node name="PlusButton" type="Button" parent="LeftWeapons/WeaponSlot3"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="LeftWeapons/WeaponSlot3"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="CenterPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 120.0
+offset_right = 1350.0
+offset_bottom = 500.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="InfoLabel" type="Label" parent="CenterPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Select one of the available weapon systems to upgrade now!
+
+Your progress has been saved."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TankPreview" type="Label" parent="."]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 520.0
+offset_right = 1100.0
+offset_bottom = 620.0
+theme_override_font_sizes/font_size = 72
+text = "🚗"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 650.0
+offset_right = 1260.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "POINTS REMAINING: 0"
+horizontal_alignment = 1
+
+[node name="RightWeapons" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1400.0
+offset_top = 120.0
+offset_right = 1800.0
+offset_bottom = 600.0
+alignment = 1
+
+[node name="WeaponSlot4" type="Panel" parent="RightWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="RightWeapons/WeaponSlot4"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "🚀"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="RightWeapons/WeaponSlot4"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PlusButton" type="Button" parent="RightWeapons/WeaponSlot4"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="RightWeapons/WeaponSlot4"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="WeaponSlot5" type="Panel" parent="RightWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="RightWeapons/WeaponSlot5"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "🔥"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="RightWeapons/WeaponSlot5"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="PlusButton" type="Button" parent="RightWeapons/WeaponSlot5"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="RightWeapons/WeaponSlot5"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="WeaponSlot6" type="Panel" parent="RightWeapons"]
+custom_minimum_size = Vector2(350, 120)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_weapon_slot")
+
+[node name="Icon" type="Label" parent="RightWeapons/WeaponSlot6"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 48
+text = "⚡"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level" type="Label" parent="RightWeapons/WeaponSlot6"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "3"
+
+[node name="PlusButton" type="Button" parent="RightWeapons/WeaponSlot6"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 20.0
+offset_right = 310.0
+offset_bottom = 60.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "+"
+
+[node name="MinusButton" type="Button" parent="RightWeapons/WeaponSlot6"]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 70.0
+offset_right = 310.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "-"
+
+[node name="MainButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 750.0
+offset_right = 350.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "MAIN"
+
+[node name="GoButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1570.0
+offset_top = 750.0
+offset_right = 1820.0
+offset_bottom = 820.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "GO!"
